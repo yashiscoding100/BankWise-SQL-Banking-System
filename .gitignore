@@ -1,0 +1,23 @@
+# Secrets & local config
+appsettings.json
+appsettings.Development.json
+appsettings.Local.json
+.env
+*.user
+
+# .NET build artifacts
+bin/
+obj/
+.vs/
+*.sln.iml
+
+# Python / scratch
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

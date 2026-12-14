@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BANKWISE — Loading</title>
+    <script>
+        const token = localStorage.getItem("bankwise_token");
+        window.location.replace(token ? "/dashboard.html" : "/login.html");
+    </script>
+</head>
+<body></body>
+</html>

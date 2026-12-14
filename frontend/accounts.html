@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Accounts</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Bank Accounts</h3>
+                        <p class="card-subtitle">Open accounts, enforce minimum balances, inspect ledgers, and manage lifecycle status</p>
+                    </div>
+                    <button class="btn btn-primary" id="newAccountBtn" type="button">+ Open Account</button>
+                </div>
+                <div class="card-body">
+                    <div class="toolbar">
+                        <input type="text" id="accountSearch" placeholder="Search by account number (e.g. BW1000000001)..." style="flex:1;min-width:220px;">
+                        <select id="typeFilter">
+                            <option value="">All Account Types</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="ACTIVE">ACTIVE</option>
+                            <option value="FROZEN">FROZEN</option>
+                            <option value="CLOSED">CLOSED</option>
+                        </select>
+                        <button class="btn btn-navy" id="searchBtn" type="button">Filter</button>
+                    </div>
+                    <div class="table-wrap" id="accountsTableWrap">
+                        <div class="loading-state">Loading accounts...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Open Account Modal -->
+<div class="modal-backdrop" id="openAccountModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="card-title">Open New Bank Account</h3>
+            <button class="btn btn-outline btn-sm" id="closeOpenModal" type="button">✕</button>
+        </div>
+        <form id="openAccountForm">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="acctCustomerId">Customer ID</label>
+                        <input type="number" id="acctCustomerId" min="1" required placeholder="e.g. 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="acctBranchId">Branch</label>
+                        <select id="acctBranchId" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="acctTypeId">Account Type</label>
+                        <select id="acctTypeId" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="acctInitialDeposit">Initial Deposit (INR)</label>
+                        <input type="number" id="acctInitialDeposit" step="0.01" min="0" required value="5000">
+                    </div>
+                    <div class="form-group" style="grid-column:1 / -1;">
+                        <label for="acctNumberOptional">Custom Account Number (Optional — leave blank to auto-generate)</label>
+                        <input type="text" id="acctNumberOptional" placeholder="e.g. BW1000000501">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelOpenModal" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Create Account</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Account Ledger Modal -->
+<div class="modal-backdrop" id="ledgerModal">
+    <div class="modal" style="max-width:860px;">
+        <div class="modal-header">
+            <h3 class="card-title" id="ledgerTitle">Account Ledger</h3>
+            <button class="btn btn-outline btn-sm" id="closeLedgerModal" type="button">✕</button>
+        </div>
+        <div class="modal-body" id="ledgerBody"></div>
+    </div>
+</div>
+
+<script type="module" src="/js/accounts.js"></script>
+</body>
+</html>

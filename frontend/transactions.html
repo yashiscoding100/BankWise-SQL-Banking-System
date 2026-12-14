@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Transactions</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="card" id="operationsCard">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Execute Banking Transaction</h3>
+                        <p class="card-subtitle">Deposits, withdrawals, and ACID database-transaction fund transfers (<span class="mono">FOR UPDATE + COMMIT/ROLLBACK</span>)</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="pill-tabs" id="opTabs">
+                        <button type="button" class="pill-tab active" data-op="deposit">Deposit</button>
+                        <button type="button" class="pill-tab" data-op="withdraw">Withdraw</button>
+                        <button type="button" class="pill-tab" data-op="transfer">Fund Transfer</button>
+                    </div>
+
+                    <form id="txForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="sourceAccountId" id="sourceLabel">Account</label>
+                                <select id="sourceAccountId" required></select>
+                            </div>
+                            <div class="form-group" id="destGroup" style="display:none;">
+                                <label for="destAccountId">Destination Account</label>
+                                <select id="destAccountId"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="txAmount">Amount (INR)</label>
+                                <input type="number" id="txAmount" step="0.01" min="0.01" required placeholder="e.g. 5000">
+                            </div>
+                            <div class="form-group">
+                                <label for="txDescription">Description / Narration</label>
+                                <input type="text" id="txDescription" placeholder="e.g. Teller cash deposit">
+                            </div>
+                        </div>
+                        <div id="txResultBox" style="margin-top:14px;display:none;"></div>
+                        <div style="margin-top:16px;">
+                            <button type="submit" class="btn btn-primary" id="txSubmitBtn">Submit Deposit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Transaction Ledger History</h3>
+                        <p class="card-subtitle">Filter by reference, account number, transaction type, status, or date range</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="toolbar">
+                        <input type="text" id="txSearch" placeholder="Search account #, reference, or customer..." style="flex:1;min-width:200px;">
+                        <select id="txTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="DEPOSIT">DEPOSIT</option>
+                            <option value="WITHDRAWAL">WITHDRAWAL</option>
+                            <option value="TRANSFER_OUT">TRANSFER_OUT</option>
+                            <option value="TRANSFER_IN">TRANSFER_IN</option>
+                        </select>
+                        <select id="txStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="FAILED">FAILED</option>
+                            <option value="REVERSED">REVERSED</option>
+                        </select>
+                        <input type="date" id="txStartDate" title="Start Date">
+                        <input type="date" id="txEndDate" title="End Date">
+                        <button class="btn btn-navy" id="txFilterBtn" type="button">Filter</button>
+                    </div>
+                    <div class="table-wrap" id="txTableWrap">
+                        <div class="loading-state">Loading transactions...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script type="module" src="/js/transactions.js"></script>
+</body>
+</html>

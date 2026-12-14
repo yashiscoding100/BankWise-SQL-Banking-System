@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Settings</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="charts-grid">
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Logged-In Employee Profile</h3></div>
+                    <div class="card-body" id="profileInfo">
+                        <div class="loading-state">Loading profile...</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">Change Password</h3></div>
+                    <div class="card-body">
+                        <form id="pwdForm">
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label for="curPwd">Current Password</label>
+                                <input type="password" id="curPwd" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label for="newPwd">New Password (min 6 characters)</label>
+                                <input type="password" id="newPwd" minlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Simulated Monitoring Rules &amp; RBAC Matrix</h3>
+                        <p class="card-subtitle">Configured in <span class="mono">appsettings.json</span> and enforced in C# Controllers &amp; SQL</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Role</th><th>Customers / Accounts / Loans</th><th>Account Status Change</th><th>SQL Rule Scan &amp; Alert Triage</th></tr></thead>
+                            <tbody>
+                                <tr><td><span class="role-badge">ADMIN</span></td><td>Read &amp; Write</td><td>Allowed</td><td>Allowed</td></tr>
+                                <tr><td><span class="role-badge">MANAGER</span></td><td>Read &amp; Write</td><td>Allowed</td><td>Allowed</td></tr>
+                                <tr><td><span class="role-badge">TELLER</span></td><td>Read &amp; Write</td><td>Restricted</td><td>View Only</td></tr>
+                                <tr><td><span class="role-badge">ANALYST</span></td><td>Read Only</td><td>Restricted</td><td>Allowed</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="staffCard" style="display:none;">
+                <div class="card-header"><h3 class="card-title">Active Staff Directory</h3></div>
+                <div class="table-wrap" id="staffTableWrap"></div>
+            </div>
+        </main>
+    </div>
+</div>
+<script type="module" src="/js/settings.js"></script>
+</body>
+</html>

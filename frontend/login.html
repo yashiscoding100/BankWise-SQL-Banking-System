@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Employee Sign In</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="login-page">
+    <section class="login-hero">
+        <div>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div class="brand-mark">BW</div>
+                <strong style="font-size:18px;letter-spacing:0.6px;">BANKWISE</strong>
+            </div>
+            <h2>Banking Operations &amp; SQL Analytics System</h2>
+            <p>
+                Three-tier ASP.NET Core 8 &amp; MySQL operations portal powered by explicit parameterized SQL,
+                ACID ledger transactions, analytical views, stored procedures, and window-function insights.
+            </p>
+        </div>
+        <div style="font-size:12.5px;color:#94a3b8;">
+            Portfolio Project • Synthetic Data Simulation Only • Not Real Banking Software
+        </div>
+    </section>
+
+    <section class="login-form-pane">
+        <div class="login-card">
+            <h2 style="margin:0 0 6px;color:var(--navy-900);">Employee Portal Login</h2>
+            <p style="margin:0 0 20px;color:var(--text-muted);font-size:13px;">
+                Sign in with your BANKWISE staff credentials.
+            </p>
+
+            <form id="loginForm">
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required autocomplete="username" placeholder="e.g. admin">
+                </div>
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required autocomplete="current-password" placeholder="Enter password">
+                </div>
+                <div id="loginError" class="error-state" style="display:none;padding:10px;margin-bottom:14px;font-size:13px;"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">Sign In</button>
+            </form>
+
+            <div class="demo-creds">
+                <div style="font-size:12px;font-weight:600;color:var(--text-secondary);">Quick Demo Staff Accounts:</div>
+                <div class="demo-btn-row">
+                    <button type="button" class="btn btn-outline btn-sm" data-user="admin" data-pass="Admin@123">Admin</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-user="manager" data-pass="Manager@123">Manager</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-user="teller" data-pass="Teller@123">Teller</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-user="analyst" data-pass="Analyst@123">Analyst</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script type="module">
+    import { apiRequest, getToken, saveSession } from "/js/api.js";
+
+    if (getToken()) {
+        window.location.replace("/dashboard.html");
+    }
+
+    document.querySelectorAll("[data-user]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.getElementById("username").value = btn.dataset.user;
+            document.getElementById("password").value = btn.dataset.pass;
+        });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginError");
+        const btn = document.getElementById("loginBtn");
+        errBox.style.display = "none";
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+
+        try {
+            const data = await apiRequest("/auth/login", {
+                method: "POST",
+                body: JSON.stringify({
+                    username: document.getElementById("username").value.trim(),
+                    password: document.getElementById("password").value
+                })
+            });
+            saveSession(data);
+            window.location.href = "/dashboard.html";
+        } catch (err) {
+            errBox.textContent = err.message;
+            errBox.style.display = "block";
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Sign In";
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Loans</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Loan Portfolio &amp; Repayments</h3>
+                        <p class="card-subtitle">Outstanding balances computed dynamically via <span class="mono">loan_outstanding_summary</span> SQL view</p>
+                    </div>
+                    <button class="btn btn-primary" id="newLoanBtn" type="button">+ Register Loan</button>
+                </div>
+                <div class="card-body">
+                    <div class="toolbar">
+                        <input type="text" id="loanSearch" placeholder="Search by loan ID, customer name, or branch..." style="flex:1;min-width:220px;">
+                        <select id="loanTypeFilter">
+                            <option value="">All Loan Types</option>
+                            <option value="HOME">HOME</option>
+                            <option value="PERSONAL">PERSONAL</option>
+                            <option value="EDUCATION">EDUCATION</option>
+                            <option value="AUTO">AUTO</option>
+                            <option value="BUSINESS">BUSINESS</option>
+                        </select>
+                        <select id="loanStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="ACTIVE">ACTIVE</option>
+                            <option value="CLOSED">CLOSED</option>
+                            <option value="DEFAULTED">DEFAULTED</option>
+                            <option value="PENDING">PENDING</option>
+                        </select>
+                        <button class="btn btn-navy" id="loanFilterBtn" type="button">Filter</button>
+                    </div>
+                    <div class="table-wrap" id="loansTableWrap">
+                        <div class="loading-state">Loading loan portfolio...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Register Loan Modal -->
+<div class="modal-backdrop" id="newLoanModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="card-title">Register New Loan</h3>
+            <button class="btn btn-outline btn-sm" id="closeLoanModal" type="button">✕</button>
+        </div>
+        <form id="newLoanForm">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="loanCustomerId">Customer ID</label>
+                        <input type="number" id="loanCustomerId" min="1" required placeholder="e.g. 61">
+                    </div>
+                    <div class="form-group">
+                        <label for="loanBranchId">Branch</label>
+                        <select id="loanBranchId" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanType">Loan Type</label>
+                        <select id="loanType" required>
+                            <option value="HOME">HOME</option>
+                            <option value="PERSONAL">PERSONAL</option>
+                            <option value="EDUCATION">EDUCATION</option>
+                            <option value="AUTO">AUTO</option>
+                            <option value="BUSINESS">BUSINESS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanPrincipal">Principal Amount (INR)</label>
+                        <input type="number" id="loanPrincipal" min="1000" step="0.01" required value="250000">
+                    </div>
+                    <div class="form-group">
+                        <label for="loanRate">Interest Rate (% p.a.)</label>
+                        <input type="number" id="loanRate" min="0" max="50" step="0.01" required value="10.50">
+                    </div>
+                    <div class="form-group">
+                        <label for="loanTenure">Tenure (Months)</label>
+                        <input type="number" id="loanTenure" min="1" max="360" required value="36">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelLoanModal" type="button">Cancel</button>
+                <button class="btn btn-primary" type="submit">Sanction Loan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Loan Details & Repayment Modal -->
+<div class="modal-backdrop" id="loanDetailModal">
+    <div class="modal" style="max-width:820px;">
+        <div class="modal-header">
+            <h3 class="card-title" id="loanDetailTitle">Loan Details</h3>
+            <button class="btn btn-outline btn-sm" id="closeLoanDetailModal" type="button">✕</button>
+        </div>
+        <div class="modal-body" id="loanDetailBody"></div>
+    </div>
+</div>
+
+<script type="module" src="/js/loans.js"></script>
+</body>
+</html>

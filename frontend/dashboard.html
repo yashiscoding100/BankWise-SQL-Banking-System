@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="notice-banner">
+                <strong>Live MySQL Analytics:</strong> Every KPI and chart below is queried directly from
+                <span class="mono">bankwise_db</span> tables and the <span class="mono">monthly_transaction_summary</span> view.
+            </div>
+
+            <section class="kpi-grid" id="kpiGrid">
+                <div class="loading-state">Loading KPIs from MySQL...</div>
+            </section>
+
+            <section class="charts-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Monthly Deposits vs Withdrawals</h3>
+                            <p class="card-subtitle">Source: <span class="mono">monthly_transaction_summary</span> view</p>
+                        </div>
+                    </div>
+                    <div class="card-body"><div class="chart-wrap"><canvas id="cashFlowChart"></canvas></div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Account Distribution by Type</h3>
+                            <p class="card-subtitle">Grouped count &amp; deposit share across products</p>
+                        </div>
+                    </div>
+                    <div class="card-body"><div class="chart-wrap"><canvas id="accountTypeChart"></canvas></div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Monthly Transaction Volume</h3>
+                            <p class="card-subtitle">Completed ledger entries per month</p>
+                        </div>
+                    </div>
+                    <div class="card-body"><div class="chart-wrap"><canvas id="volumeChart"></canvas></div></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Loan Distribution by Type</h3>
+                            <p class="card-subtitle">Sanctioned principal across loan categories</p>
+                        </div>
+                    </div>
+                    <div class="card-body"><div class="chart-wrap"><canvas id="loanTypeChart"></canvas></div></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Pending Simulated Monitoring Alerts</h3>
+                        <p class="card-subtitle">Rule-based SQL alerts requiring analyst review (not proof of fraud)</p>
+                    </div>
+                    <a href="/suspicious.html" class="btn btn-outline btn-sm">View All Alerts</a>
+                </div>
+                <div class="table-wrap" id="recentAlertsWrap">
+                    <div class="loading-state">Loading alerts...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANKWISE — SQL Analytics</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-area">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+            <div class="notice-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <strong>Interactive SQL Analytics Workbench:</strong> Every query below runs live against
+                    <span class="mono">bankwise_db</span> in MySQL via Dapper/ADO.NET.
+                </div>
+                <button type="button" class="btn btn-navy btn-sm" id="runProcBtn">Run Stored Procedure: GetBranchAccountSummary</button>
+            </div>
+
+            <div class="pill-tabs" id="sectionTabs">
+                <button type="button" class="pill-tab active" data-section="ALL">All (27)</button>
+                <button type="button" class="pill-tab" data-section="Customer Analytics">Customer Analytics</button>
+                <button type="button" class="pill-tab" data-section="Account Analytics">Account Analytics</button>
+                <button type="button" class="pill-tab" data-section="Transaction Analytics">Transaction Analytics</button>
+                <button type="button" class="pill-tab" data-section="Loan Analytics">Loan Analytics</button>
+                <button type="button" class="pill-tab" data-section="Branch Performance">Branch Performance</button>
+                <button type="button" class="pill-tab" data-section="Suspicious Activity">Suspicious Activity &amp; EXPLAIN</button>
+            </div>
+
+            <div class="analytics-layout">
+                <div class="card" style="padding:14px;">
+                    <h3 class="card-title" style="margin-bottom:10px;">SQL Query Catalog</h3>
+                    <div class="query-list" id="queryList">
+                        <div class="loading-state">Loading query catalog...</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card" id="queryRunnerCard">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title" id="qTitle">Select a query</h3>
+                                <p class="card-subtitle" id="qQuestion"></p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" id="reRunBtn">Execute Query</button>
+                        </div>
+                        <div class="card-body">
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;" id="qBadges"></div>
+                            <p id="qDesc" style="margin:0 0 10px;color:var(--text-secondary);"></p>
+                            <details open>
+                                <summary style="cursor:pointer;font-weight:600;color:var(--navy-800);font-size:13px;">SQL Query &amp; Documentation</summary>
+                                <div class="sql-code-box" id="qSqlBox"></div>
+                            </details>
+
+                            <div id="qChartCard" style="display:none;margin:16px 0;">
+                                <div class="chart-wrap" style="height:240px;"><canvas id="analyticsChart"></canvas></div>
+                            </div>
+
+                            <div id="qMetaStats" style="font-size:12.5px;color:var(--text-muted);margin:10px 0;"></div>
+                            <div class="table-wrap" id="qOutputWrap">
+                                <div class="loading-state">Executing query...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script type="module" src="/js/analytics.js"></script>
+</body>
+</html>
